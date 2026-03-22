@@ -257,7 +257,7 @@ function show(id) {
     document.getElementById(id).classList.remove("hidden");
 }
 
-// Yes & No buttons
+// Yes button handling
 document.addEventListener("click", (e) => {
     if (e.target.id === "yes") {
         logEvent("click", "yes");
@@ -268,23 +268,46 @@ document.addEventListener("click", (e) => {
             <p>ابعتيلي بقي العيد قرب يخلص</p>
         </div>`;
     }
-
-    noBtn.addEventListener("pointerdown", () => {
-    logEvent("click", "no"); // "لسه زعلانة 😢"
-});
 });
 
-// No button escape
+// No button: single debounced handler and dodge behavior only on non-touch
 const noBtn = document.getElementById("no");
+if (noBtn) {
+    const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 0);
+    let clicked = false;
 
-// When user tries to hover (attempt to click)
-noBtn.addEventListener("mouseenter", () => {
-    logEvent("hover", "no_button_attempt");
+    function moveNoButton() {
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = Math.random() * 80 + "%";
+        noBtn.style.top = Math.random() * 80 + "%";
+    }
 
-    noBtn.style.position = "absolute";
-    noBtn.style.left = Math.random() * 80 + "%";
-    noBtn.style.top = Math.random() * 80 + "%";
-});
+    if (!isTouch) {
+        noBtn.addEventListener('mouseenter', () => {
+            logEvent('hover', 'no_button_attempt');
+            moveNoButton();
+        });
+    } else {
+        // On touch devices, move once on first touchstart to avoid multiple events
+        let moved = false;
+        noBtn.addEventListener('touchstart', (ev) => {
+            if (!moved) {
+                moved = true;
+                moveNoButton();
+            }
+        }, {passive: true});
+    }
+
+    // Debounced click handler to prevent multiple logs per tap
+    noBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        ev.preventDefault();
+        if (clicked) return;
+        clicked = true;
+        logEvent('click', 'no');
+        setTimeout(() => { clicked = false; }, 1000);
+    });
+}
 
 // Particles
 setInterval(() => {
