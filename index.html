@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💙 رسالة</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+    color: white;
+    overflow: hidden;
+}
+
+/* Container */
+.screen {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 25px;
+    max-width: 500px;
+    text-align: center;
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(40px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Text animation */
+.text {
+    font-size: 1.2em;
+    line-height: 1.8;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: textIn 1s forwards;
+}
+
+@keyframes textIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Image */
+.image {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 15px;
+    margin-top: 20px;
+    opacity: 0;
+    transform: scale(0.9);
+    animation: imageIn 1.2s forwards;
+}
+
+@keyframes imageIn {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Buttons */
+.buttons {
+    margin-top: 25px;
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes {
+    background: #4CAF50;
+    color: white;
+}
+
+#no {
+    background: #ff6b6b;
+    color: white;
+    position: relative;
+}
+
+/* Hidden screens */
+.hidden {
+    display: none;
+}
+
+/* Particles */
+.particle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+
+/* Start screen */
+.start-btn {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border-radius: 25px;
+    background: white;
+    color: black;
+}
+</style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+<div class="screen" id="startScreen">
+    <button class="start-btn" onclick="start()">ابدأ الرسالة 💙</button>
+</div>
+
+<!-- MAIN -->
+<div class="screen hidden" id="mainScreen">
+
+    <div class="card">
+
+        <div class="text" id="t1">
+            أحياناً بنقول حاجات مش بنقصدها...
+        </div>
+
+        <div class="text hidden" id="t2">
+            بس الحقيقة إنك غالية جداً عندي 
+        </div>
+
+        <img class="image hidden" id="img1" src="WhatsApp Image 2025-10-13 at 09.05.17_bbdf0e51.jpg">
+
+        <div class="text hidden" id="t3">
+            ومهما حصل، أنا مقدّر وجودك في حياتي وعمري ما هتخنق منك
+        </div>
+
+        <div class="text hidden" id="t3">
+            خلاص بقي قلبك ابيض يا بو
+        </div>
+
+        <div class="buttons hidden" id="buttons">
+            <button id="yes">سامحتك 💖</button>
+            <button id="no">لسه زعلانة 😢</button>
+        </div>
+
+    </div>
+
+</div>
+
+<audio id="music" loop>
+    <source src="عمرو و ظاظا و معتز  بعتيني ليه من ريد بل مزيكا صالونات الموسم السادس (mp3cut.net).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxUpcr9FsdzVk6WSXtj5AKBgWwObxIO0ZA4AEm3KdKO3a2xDioH0qE-B8i-m7gNuqxv/exec";
+
+function getDeviceInfo() {
+    const ua = navigator.userAgent;
+
+    let mobileType = "Unknown";
+    let osVersion = "Unknown";
+    let browser = "Unknown";
+
+    // Mobile type
+    if (/iPhone/.test(ua)) mobileType = "iPhone";
+    else if (/iPad/.test(ua)) mobileType = "iPad";
+    else if (/Android/.test(ua)) mobileType = "Android";
+
+    // OS version
+    const osMatch = ua.match(/(Android|CPU OS|iPhone OS) ([\d_]+)/);
+    if (osMatch) {
+        osVersion = osMatch[2].replace(/_/g, ".");
+    }
+
+    // Browser
+    if (/Chrome/.test(ua)) browser = "Chrome";
+    else if (/Safari/.test(ua)) browser = "Safari";
+    else if (/Firefox/.test(ua)) browser = "Firefox";
+    else if (/Edge/.test(ua)) browser = "Edge";
+
+    return { mobileType, osVersion, browser, userAgent: ua };
+}
+
+function logEvent(event, action = "") {
+    const deviceInfo = getDeviceInfo();
+
+    const data = {
+        event: event,
+        action: action,
+        page: "Apology Page",
+        device: /Mobi|Android/i.test(navigator.userAgent) ? "Mobile" : "Desktop",
+        mobileType: deviceInfo.mobileType,
+        osVersion: deviceInfo.osVersion,
+        browser: deviceInfo.browser,
+        userAgent: deviceInfo.userAgent,
+        screen: window.innerWidth + "x" + window.innerHeight
+    };
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+}
+
+// Track page load
+window.addEventListener("load", () => {
+    logEvent("page_load");
+});
+
+
+// Start
+function start() {
+    logEvent("click", "start");
+
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("mainScreen").classList.remove("hidden");
+
+    document.getElementById("music").play().catch(()=>{});
+
+    setTimeout(() => show("t2"), 2000);
+    setTimeout(() => show("img1"), 4000);
+    setTimeout(() => show("t3"), 6000);
+    setTimeout(() => show("buttons"), 8000);
+}
+
+// Show element
+function show(id) {
+    document.getElementById(id).classList.remove("hidden");
+}
+
+// Yes & No buttons
+document.addEventListener("click", (e) => {
+    if (e.target.id === "yes") {
+        logEvent("click", "yes");
+
+        document.body.innerHTML = `
+        <div class="screen">
+            <h1>حقك عليا مكنش قصدي</h1>
+            <p>ابعتيلي بقي العيد قرب يخلص</p>
+        </div>`;
+    }
+
+    noBtn.addEventListener("pointerdown", () => {
+    logEvent("click", "no"); // "لسه زعلانة 😢"
+});
+});
+
+// No button escape
+const noBtn = document.getElementById("no");
+
+// When user tries to hover (attempt to click)
+noBtn.addEventListener("mouseenter", () => {
+    logEvent("hover", "no_button_attempt");
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * 80 + "%";
+    noBtn.style.top = Math.random() * 80 + "%";
+});
+
+// Particles
+setInterval(() => {
+    const p = document.createElement("div");
+    p.className = "particle";
+    p.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 6000);
+}, 200);
+
+</script>
+
+</body>
+</html>
